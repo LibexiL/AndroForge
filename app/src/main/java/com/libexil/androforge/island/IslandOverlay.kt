@@ -142,7 +142,13 @@ class IslandOverlay(private val service: AccessibilityService) {
         scope.launch {
             snapshotFlow { geo.shadeOpen.value }.collect { open ->
                 val locked = service.getSystemService(android.app.KeyguardManager::class.java)?.isKeyguardLocked == true
-                if (open && locked) geo.shadeOpen.value = false else if (open) ensureShade()
+                if (open && locked) {
+                    geo.shadeOpen.value = false
+                } else if (open) {
+                    shadeOpenedAt = android.os.SystemClock.elapsedRealtime()
+                    shadeOpenedOver = foregroundPkg
+                    ensureShade()
+                }
             }
         }
         scope.launch {
@@ -245,6 +251,22 @@ class IslandOverlay(private val service: AccessibilityService) {
         // Small delay so a quick flicker while an app starts doesn't make the bar blink.
         handler.removeCallbacks(reapply)
         handler.postDelayed(reapply, if (fs) 120 else 60)
+    }
+
+    private var shadeOpenedAt = 0L
+    private var shadeOpenedOver: String? = null
+
+    /**
+     * Whether a window change from [pkg] means you really switched apps (home/recents gesture,
+     * another app opening) so the shade should close. Ignores the app the shade was pulled over,
+     * which reports window changes just from the shade opening on top of it, and the first moment
+     * after opening.
+     */
+    fun shouldCloseShadeFor(pkg: String): Boolean {
+        if (!geo.shadeOpen.value || geo.shadeFocus.value) return false
+        if (pkg == service.packageName || pkg == "com.android.systemui") return false
+        if (pkg == shadeOpenedOver) return false
+        return android.os.SystemClock.elapsedRealtime() - shadeOpenedAt > 900
     }
 
     /** The app in front changed (from the accessibility service). */

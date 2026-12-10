@@ -111,14 +111,16 @@ class LockService : AccessibilityService() {
         val e = event ?: return
         if (e.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = e.packageName?.toString()
-        // Track the app in front (keyboards and system UI don't count) for "hide the bar in these apps".
-        if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) island?.setForegroundApp(pkg)
+        val keyboard = pkg != null && isKeyboard(pkg)
         // Another app or the recents screen came to the front (e.g. the home/recents gesture):
         // AndroForge's shade shouldn't stay floating over it.
-        val geo = com.libexil.androforge.island.activeIslandGeo
-        if (geo != null && geo.shadeOpen.value && !geo.shadeFocus.value && pkg != null && pkg != packageName && pkg != "com.android.systemui") {
-            geo.shadeOpen.value = false
+        val ov = island
+        if (ov != null && pkg != null && !keyboard && ov.shouldCloseShadeFor(pkg)) {
+            com.libexil.androforge.island.activeIslandGeo?.shadeOpen?.value = false
         }
+        // Track the app in front (keyboards, system UI and our own overlays don't count) for
+        // "hide the bar in these apps".
+        if (pkg != null && pkg != "com.android.systemui" && pkg != packageName && !keyboard) ov?.setForegroundApp(pkg)
         if (pkg != "com.android.systemui") return
         // SystemUI also shows the volume panel, power menu, recents... only react to the shade.
         val words = (e.text.joinToString(" ") + " " + (e.contentDescription ?: "") + " " + (e.className ?: "")).lowercase()
