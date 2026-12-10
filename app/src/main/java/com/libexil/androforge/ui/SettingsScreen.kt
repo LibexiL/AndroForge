@@ -141,6 +141,12 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
     var currentSection by remember { androidx.compose.runtime.mutableStateOf("Home screen") }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val motion = LocalMotion.current
+    var barHideOpen by remember { androidx.compose.runtime.mutableStateOf(false) }
+    if (barHideOpen) {
+        ExcludeAppsDialog(apps, s.barHideApps, title = "Hide the bar in", onToggle = { pkg ->
+            set { it.copy(barHideApps = if (pkg in it.barHideApps) it.barHideApps - pkg else it.barHideApps + pkg) }
+        }) { barHideOpen = false }
+    }
     if (excludeOpen) {
         ExcludeAppsDialog(apps, s.islandExcludedApps, onToggle = { pkg ->
             set { it.copy(islandExcludedApps = if (pkg in it.islandExcludedApps) it.islandExcludedApps - pkg else it.islandExcludedApps + pkg) }
@@ -633,6 +639,9 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                         ClickRow("Island colors per app", if (s.islandAppColors.isEmpty()) "Pick a color for any app" else "${s.islandAppColors.size} apps colored") { appColorsOpen = true }
                     }
                     item { SwitchRow("Hide in landscape", s.islandHideLandscape, "Keeps games and videos clear") { v -> set { it.copy(islandHideLandscape = v) } } }
+                    item { SwitchRow("Hide in fullscreen apps", s.barHideFullscreen, "The bar slides away while an app hides Android's status bar (videos, TikTok, games)") { v -> set { it.copy(barHideFullscreen = v) } } }
+                    item { SwitchRow("Hide the island too", s.islandHideFullscreen, "Also hide the island in fullscreen and in the apps below") { v -> set { it.copy(islandHideFullscreen = v) } } }
+                    item { ClickRow("Always hide the bar in\u2026", if (s.barHideApps.isEmpty()) "No apps" else "${s.barHideApps.size} apps") { barHideOpen = true } }
                 }
                 if (s.barMode != BarMode.OFF) {
                     item(key = "section:Override Android's bar") { Section("Override Android's bar") }
@@ -1035,12 +1044,12 @@ private fun PaletteRow(pal: Pal, selected: Boolean, onDelete: (() -> Unit)? = nu
 }
 
 @Composable
-private fun ExcludeAppsDialog(apps: List<AppInfo>, excluded: Set<String>, onToggle: (String) -> Unit, onClose: () -> Unit) {
+private fun ExcludeAppsDialog(apps: List<AppInfo>, excluded: Set<String>, title: String = "Don't pop up for", onToggle: (String) -> Unit, onClose: () -> Unit) {
     val byPkg = remember(apps) { apps.distinctBy { it.key.pkg } }
     androidx.compose.ui.window.Dialog(onDismissRequest = onClose) {
         androidx.compose.material3.Card(shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
             Column(Modifier.padding(vertical = 16.dp)) {
-                Text("Don't pop up for", fontSize = 20.sp, modifier = Modifier.padding(horizontal = 20.dp))
+                Text(title, fontSize = 20.sp, modifier = Modifier.padding(horizontal = 20.dp))
                 LazyColumn(Modifier.heightIn(max = 480.dp)) {
                     items(byPkg.size) { i ->
                         val app = byPkg[i]

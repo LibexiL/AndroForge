@@ -93,10 +93,26 @@ class LockService : AccessibilityService() {
         instance = null
     }
 
+    private var imePkgs: Set<String> = emptySet()
+    private var imeCheckedAt = 0L
+
+    private fun isKeyboard(pkg: String): Boolean {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - imeCheckedAt > 60_000) {
+            imeCheckedAt = now
+            imePkgs = runCatching {
+                getSystemService(android.view.inputmethod.InputMethodManager::class.java).enabledInputMethodList.map { it.packageName }.toSet()
+            }.getOrDefault(emptySet())
+        }
+        return pkg in imePkgs
+    }
+
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val e = event ?: return
         if (e.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = e.packageName?.toString()
+        // Track the app in front (keyboards and system UI don't count) for "hide the bar in these apps".
+        if (pkg != null && pkg != "com.android.systemui" && !isKeyboard(pkg)) island?.setForegroundApp(pkg)
         // Another app or the recents screen came to the front (e.g. the home/recents gesture):
         // AndroForge's shade shouldn't stay floating over it.
         val geo = com.libexil.androforge.island.activeIslandGeo

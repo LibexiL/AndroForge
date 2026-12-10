@@ -301,6 +301,12 @@ data class LauncherSettings(
     val islandPeekActions: Boolean = true,
     val islandTapAction: IslandTap = IslandTap.GLANCE,
     val islandExcludedApps: Set<String> = emptySet(),
+    /** Slide the bar away while an app is fullscreen (Android's status bar hidden). */
+    val barHideFullscreen: Boolean = true,
+    /** Hide the island too in those moments. */
+    val islandHideFullscreen: Boolean = false,
+    /** Apps where the bar always gets out of the way (TikTok by default). */
+    val barHideApps: Set<String> = setOf("com.zhiliaoapp.musically", "com.ss.android.ugc.trill"),
     val islandBubble: Boolean = true,
     val barBackground: BarBackground = BarBackground.BLACK,
     val barText: ColorRole = ColorRole.FOREGROUND,

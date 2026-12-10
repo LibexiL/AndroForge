@@ -185,6 +185,8 @@ class IslandOverlay(private val service: AccessibilityService) {
 
     fun stop() {
         if (active === geo) active = null
+        handler.removeCallbacks(reapply)
+        removeTracker()
         removeCatcher()
         removeShade()
         screenReceiver?.let { runCatching { service.unregisterReceiver(it) } }
@@ -228,8 +230,94 @@ class IslandOverlay(private val service: AccessibilityService) {
         geo.cutoutWidthPx.intValue = cutout?.width() ?: 0
     }
 
+    // ── fullscreen detection: a 1px invisible window that, unlike our other windows, stays
+    // out from under Android's status bar. When an app hides the status bar (TikTok, videos,
+    // games) Android tells this window the bar is gone, and AndroForge's bar steps aside.
+    private var tracker: View? = null
+    private var fullscreen = false
+    private var foregroundPkg: String? = null
+    private val handler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val reapply = Runnable { apply() }
+
+    private fun setFullscreen(fs: Boolean) {
+        if (fs == fullscreen) return
+        fullscreen = fs
+        // Small delay so a quick flicker while an app starts doesn't make the bar blink.
+        handler.removeCallbacks(reapply)
+        handler.postDelayed(reapply, if (fs) 120 else 60)
+    }
+
+    /** The app in front changed (from the accessibility service). */
+    fun setForegroundApp(pkg: String) {
+        if (pkg == foregroundPkg) return
+        val wasHidden = foregroundPkg in settings.barHideApps
+        foregroundPkg = pkg
+        if (wasHidden != (pkg in settings.barHideApps)) {
+            handler.removeCallbacks(reapply)
+            handler.post(reapply)
+        }
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun ensureTracker() {
+        if (tracker != null) return
+        val v = View(service)
+        val params = WindowManager.LayoutParams(
+            1, WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+            PixelFormat.TRANSLUCENT,
+        ).apply { gravity = Gravity.TOP or Gravity.START }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            v.setOnApplyWindowInsetsListener { _, insets ->
+                setFullscreen(!insets.isVisible(android.view.WindowInsets.Type.statusBars()))
+                insets
+            }
+        }
+        v.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                val loc = IntArray(2)
+                view.getLocationOnScreen(loc)
+                setFullscreen(loc[1] == 0)
+            }
+        }
+        try {
+            wm.addView(v, params)
+            tracker = v
+        } catch (e: Exception) {
+            android.util.Log.w("IslandOverlay", "Couldn't add fullscreen tracker", e)
+        }
+    }
+
+    private fun removeTracker() {
+        tracker?.let { runCatching { wm.removeView(it) } }
+        tracker = null
+    }
+
+    private fun slide(v: View, hidden: Boolean) {
+        val target = if (hidden) 0f else 1f
+        if (hidden && v.visibility == View.GONE) return
+        if (!hidden && v.visibility == View.VISIBLE && v.alpha == 1f) return
+        v.animate().cancel()
+        if (!hidden) {
+            v.visibility = View.VISIBLE
+        }
+        v.animate()
+            .alpha(target)
+            .translationY(if (hidden) -v.height.toFloat() * 0.6f else 0f)
+            .setDuration(if (hidden) 160 else 220)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .withEndAction { if (hidden) v.visibility = View.GONE }
+            .start()
+    }
+
     private fun apply() {
-        val hide = settings.islandHideLandscape && landscape()
+        val landscapeHide = settings.islandHideLandscape && landscape()
+        val appHide = foregroundPkg != null && foregroundPkg in settings.barHideApps
+        val fsHide = settings.barHideFullscreen && fullscreen
+        val barHidden = landscapeHide || fsHide || appHide
+        val hide = landscapeHide || (settings.islandHideFullscreen && (fsHide || appHide))
+        if (settings.barMode == BarMode.OFF) removeTracker() else ensureTracker()
         geo.visible.value = !hide
         when (settings.barMode) {
             BarMode.OFF -> {
@@ -253,11 +341,12 @@ class IslandOverlay(private val service: AccessibilityService) {
             runCatching { wm.updateViewLayout(root, islandParams()) }
         }
         barView?.let { v ->
-            v.visibility = if (hide) View.GONE else View.VISIBLE
+            if (landscapeHide) v.visibility = View.GONE else slide(v, barHidden)
             runCatching { wm.updateViewLayout(v, barParams()) }
         }
         catcher?.let { v ->
-            v.visibility = if (hide) View.GONE else View.VISIBLE
+            // In fullscreen apps the top-edge swipe belongs to the app (to show Android's bars).
+            v.visibility = if (barHidden) View.GONE else View.VISIBLE
             runCatching { wm.updateViewLayout(v, catcherParams()) }
         }
     }
