@@ -89,6 +89,13 @@ class Pal(val source: ForgePalette) {
 
 @Composable
 fun rememberPalette(settings: LauncherSettings): Pal {
+    val override by Palettes.previewOverride.collectAsState()
+    override?.let { o -> return remember(o) { Pal(o) } }
+    return rememberSettingsPalette(settings)
+}
+
+@Composable
+private fun rememberSettingsPalette(settings: LauncherSettings): Pal {
     val context = LocalContext.current
     var wallTick by remember { mutableStateOf(0) }
     val changedTick by Palettes.wallpaperTick.collectAsState()

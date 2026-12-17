@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.ThumbUp
@@ -465,6 +466,11 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                     }
                 }
                 item {
+                    ClickRow("Create your own palette\u2026", "Pick every color yourself and watch your home screen change as you go") {
+                        vm.openStudio(pal.source.copy(name = "My palette"), null)
+                    }
+                }
+                item {
                     ClickRow("From an image\u2026", "Pick your wallpaper (or any photo) and make a theme from its colors") { host.pickPaletteImage() }
                 }
                 item { Hint("Matches the palette, accent, dock, island and status bar to your wallpaper, and keeps following it when you change wallpaper. \u201cSave\u201d keeps a copy as a theme.") }
@@ -477,7 +483,10 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 if (s.paletteSource == PaletteSource.PRESET) {
                     Palettes.presets.forEach { p ->
                         item(key = "preset:" + p.name) {
-                            PaletteRow(Pal(p), selected = s.palettePreset == p.name) { set { it.copy(palettePreset = p.name) } }
+                            PaletteRow(
+                                Pal(p), selected = s.palettePreset == p.name,
+                                onEdit = { vm.openStudio(p.copy(name = "My " + p.name), null) },
+                            ) { set { it.copy(palettePreset = p.name) } }
                         }
                     }
                 }
@@ -491,6 +500,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                                 Pal(p),
                                 selected = (s.customPaletteName ?: s.customPalettes.firstOrNull()?.name) == p.name,
                                 onDelete = { vm.deleteCustomPalette(p.name) },
+                                onEdit = { vm.openStudio(p, p.name) },
                             ) { set { it.copy(customPaletteName = p.name) } }
                         }
                     }
@@ -1021,7 +1031,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
 // ------------------------------------------------------------------- building blocks
 
 @Composable
-private fun PaletteRow(pal: Pal, selected: Boolean, onDelete: (() -> Unit)? = null, onClick: () -> Unit) {
+private fun PaletteRow(pal: Pal, selected: Boolean, onDelete: (() -> Unit)? = null, onEdit: (() -> Unit)? = null, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -1036,6 +1046,9 @@ private fun PaletteRow(pal: Pal, selected: Boolean, onDelete: (() -> Unit)? = nu
             }
             Spacer(Modifier.height(6.dp))
             PaletteStrip(pal, Modifier.fillMaxWidth())
+        }
+        if (onEdit != null) {
+            IconButton(onClick = onEdit) { Icon(Icons.Default.Edit, "Edit theme") }
         }
         if (onDelete != null) {
             IconButton(onClick = onDelete) { Icon(Icons.Default.Close, "Delete theme") }

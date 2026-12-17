@@ -94,6 +94,44 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     var hiddenAppsOpen by mutableStateOf(false)
     var editForgeId by mutableStateOf<String?>(null)
     var paletteBrowserOpen by mutableStateOf(false)
+    /** The palette studio, when open. */
+    var studio by mutableStateOf<com.libexil.androforge.ui.StudioRequest?>(null)
+    private var studioFromSettings = false
+
+    fun openStudio(start: com.libexil.androforge.data.ForgePalette, editing: String?) {
+        studioFromSettings = settingsOpen
+        settingsOpen = false // so your real home screen is the preview
+        studio = com.libexil.androforge.ui.StudioRequest(start, editing)
+    }
+
+    fun closeStudio() {
+        studio = null
+        com.libexil.androforge.data.Palettes.previewOverride.value = null
+        if (studioFromSettings) settingsOpen = true
+        studioFromSettings = false
+    }
+
+    /** Saves a palette from the studio (replacing [editing] if given) and switches to it. */
+    fun savePalette(p: com.libexil.androforge.data.ForgePalette, editing: String?) {
+        updateSettings { s ->
+            val others = s.customPalettes.filter { it.name != editing }
+            val name = uniqueName(p.name, others.map { it.name })
+            val saved = p.copy(name = name)
+            val list = if (editing != null && s.customPalettes.any { it.name == editing }) {
+                s.customPalettes.map { if (it.name == editing) saved else it }
+            } else {
+                s.customPalettes + saved
+            }
+            s.copy(
+                customPalettes = list,
+                customPaletteName = name,
+                paletteSource = com.libexil.androforge.data.PaletteSource.CUSTOM,
+                themeMode = com.libexil.androforge.data.ThemeMode.PALETTE,
+            )
+        }
+        toast("Saved \u201c${p.name}\u201d")
+        closeStudio()
+    }
     var privateOpen by mutableStateOf(false)
     var gistDialogOpen by mutableStateOf(false)
     var whatsNew by mutableStateOf<String?>(null)
@@ -626,6 +664,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     /** Returns true if something was closed. */
     fun closeTopOverlay(): Boolean {
         when {
+            studio != null -> closeStudio()
             menu != null -> menu = null
             newFolderDialog -> newFolderDialog = false
             folderPickerFor != null -> folderPickerFor = null

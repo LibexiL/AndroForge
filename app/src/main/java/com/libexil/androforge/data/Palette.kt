@@ -171,6 +171,9 @@ object Palettes {
 
     fun clearWallpaperCache() = synchronized(this) { cachedId = -2; cached = null }
 
+    /** While the palette studio is open, everything draws with the palette being made. */
+    val previewOverride = kotlinx.coroutines.flow.MutableStateFlow<ForgePalette?>(null)
+
     /** Bumped when the wallpaper changes, so everything drawing the palette recomputes. */
     val wallpaperTick = kotlinx.coroutines.flow.MutableStateFlow(0)
     private var seenWallpaperId = Int.MIN_VALUE

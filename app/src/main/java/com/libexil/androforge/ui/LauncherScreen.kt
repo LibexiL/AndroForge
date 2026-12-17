@@ -481,6 +481,7 @@ fun LauncherScreen(vm: LauncherViewModel, host: LauncherHost) {
                 vm.folderPickerFor?.let { id -> FolderAppPicker(vm, state, apps, id) }
 
                 if (vm.paletteBrowserOpen) PaletteBrowser(vm)
+                vm.studio?.let { PaletteStudio(vm, it) }
 
                 UpdateDialog(vm)
 
