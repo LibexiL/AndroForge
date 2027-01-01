@@ -1,6 +1,15 @@
-# AndroForge
+<p align="center"><img src="docs/icon.png" width="96" alt="AndroHome icon"></p>
+<h1 align="center">AndroHome</h1>
+<p align="center">A fully customizable Android launcher with a dynamic, magnifying dock, a dynamic island and themes that follow your wallpaper.</p>
 
-A fully customizable Android launcher with a dynamic, magnifying dock and a built-in auto-updater.
+> **AndroHome used to be called AndroForge.** It's the same app: installed copies update as usual and keep their settings. The repo and the download files still use the old name for now, so older versions can find the update.
+
+## Install
+
+Needs Android 8.0 or newer.
+
+Download the newest `AndroForge-v*.apk` from [Releases](https://github.com/LibexiL/AndroForge/releases),
+install it, then press Home and pick AndroHome (or use *Set default* in its settings).
 
 ## Features
 
@@ -16,25 +25,31 @@ A fully customizable Android launcher with a dynamic, magnifying dock and a buil
 - Drag & drop everything; drop an app on another to make a folder; hold at the edge to flip pages
 - Widgets: add, resize, move, remove
 - Folders with grid or stack previews, custom names and colors
+- Widget stacks: several widgets in one spot, swipe up or down to flip
+- Live backgrounds: Aurora, Gradient flow, Music pulse, Bubbles, Starfield
+- Notification dots in your accent color
 - Lock layout to prevent accidental changes
 
 **Icons**
 - Shapes: squircle, circle, rounded, square, teardrop, hexagon, or system
-- ADW/Nova icon pack support, plus per-app icon and label overrides
+- ADW/Nova icon pack support, plus per-app icon and label overrides, or a photo as an icon
+- Tinted and monochrome icons that match your palette
 
 **App drawer**
 - Swipe up, instant search (press Go to launch the top hit), suggested apps, web search fallback
-- Hide apps, adjust columns and background opacity
-- App shortcuts in long-press menus (once AndroForge is your default launcher)
+- Type math (`15% of 80`) or conversions (`5 km to mi`) for instant answers
+- Contacts and settings show up as you type
+- Hide apps in a fingerprint-locked Private folder, adjust columns and background opacity
+- App shortcuts in long-press menus (once AndroHome is your default launcher)
 
-**Gestures** — swipe up, swipe down and double-tap can each open the drawer, search, notifications,
-quick settings, launcher settings, or lock the screen.
+**Gestures** — swipe up, swipe down, double-tap, two-finger swipes, pinch and shake can each open the drawer, search,
+notifications, quick settings, any app or the power menu, lock the screen, take a screenshot, toggle the flashlight or play/pause.
 
-**ThemeForge palettes** — the same palette format as [ThemeForge](https://github.com/LibexiL/ThemeForge):
-8 built-in themes, a palette generated from your wallpaper, import/export of ThemeForge `.json` theme files,
-and the ThemeForge community themes one tap away. Widgets, dock and island all draw with it.
+**WetPaint palettes** — the same palette format as [WetPaint](https://github.com/LibexiL/ThemeForge):
+8 built-in themes, a palette generated from your wallpaper, import/export of WetPaint `.json` theme files,
+and the WetPaint community themes one tap away. Widgets, dock and island all draw with it.
 
-**AndroForge widgets** (long-press home → Widgets → AndroForge), each customizable live like a ThemeForge panel —
+**AndroHome widgets** (long-press home → Widgets → AndroHome), each customizable live like a WetPaint panel —
 background (solid, gradient, frosted, outline, none), opacity, radius, border, breathing glow, glow with the bass,
 highlight color, title, font and text size:
 - **Clock** — ring with sweeping seconds, digital, stacked or analog
@@ -47,11 +62,12 @@ highlight color, title, font and text size:
 while music plays (tap to expand a full player), animates when you plug in, and peeks new notifications.
 Optionally covers the system status bar with your own: clock (seconds, 12/24h), date, notification icons, network,
 battery style, palette colors. Drawn with an accessibility overlay (the only way an app can draw over the status bar
-without root); turn on *AndroForge system features* in Accessibility.
+without root); turn on *AndroHome system features* in Accessibility.
 
-**Theme** — accent from the palette, wallpaper, Material You, or a custom color.
+**Theme** — accent from the palette, wallpaper, Material You, or a custom color. Follow-wallpaper mode re-colors everything when
+you change it, and a night theme can switch on from sunset to sunrise.
 
-**Backup** — export/import your whole layout as JSON.
+**Backup** — export/import your whole layout as JSON, or back it up to a private GitHub Gist.
 
 ## Updates
 
@@ -79,11 +95,6 @@ sed -n 's/^Value: //p' ~/Downloads/ANDROFORGE-SECRETS.txt | head -n1 | tr -d '\r
 ```
 **Keep the keystore safe** — updates only install over a build signed with the same key.
 
-### Installing
-
-Download the newest `AndroForge-v*.apk` from [Releases](https://github.com/LibexiL/AndroForge/releases),
-install it, then press Home and pick AndroForge (or use *Set default* in its settings).
-
 ## Building locally
 
 Requires JDK 17 and the Android SDK (API 35).
@@ -96,3 +107,16 @@ gradle wrapper --gradle-version 8.14.3   # once, if you want ./gradlew
 ## CI logs
 
 The workflow pushes its latest build log to the `ci-logs` branch, which makes failed builds easy to inspect.
+
+## More apps
+- [BexHub](https://github.com/LibexiL/ForgeHub): install and update the Windows apps
+- [RadarForge](https://github.com/LibexiL/RadarForge): weather radar for Windows and Linux
+- [RadarForge for Android](https://github.com/LibexiL/RadarForge-Android): weather radar on your phone
+- [SPC Helper](https://github.com/LibexiL/SPCForge): storm outlooks and watches
+- [TremorTracker](https://github.com/LibexiL/QuakeForge): earthquake alerts
+- [StarGazer](https://github.com/LibexiL/StarForge): what's worth seeing in the sky
+- [WetPaint](https://github.com/LibexiL/ThemeForge): one palette for your desktop
+
+## License
+
+MIT, see [LICENSE](LICENSE).
