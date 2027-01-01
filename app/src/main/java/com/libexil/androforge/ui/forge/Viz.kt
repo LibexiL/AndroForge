@@ -115,7 +115,7 @@ fun rememberViz(bars: Int, active: Boolean = true): VizFrame {
     return frame
 }
 
-/** Draws a [VizFrame] in any ThemeForge visualizer style. */
+/** Draws a [VizFrame] in any WetPaint visualizer style. */
 @Composable
 fun VisualizerCanvas(
     frame: VizFrame,

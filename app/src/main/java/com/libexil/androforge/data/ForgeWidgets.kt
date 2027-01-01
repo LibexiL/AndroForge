@@ -3,7 +3,7 @@ package com.libexil.androforge.data
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** AndroForge's own widgets, drawn in the palette (like ThemeForge's panels). */
+/** AndroHome's own widgets, drawn in the palette (like WetPaint's panels). */
 @Serializable
 enum class ForgeKind(val label: String, val title: String, val w: Int, val h: Int, val blurb: String) {
     CLOCK("Clock", "", 4, 2, "Digital with a sweeping seconds ring, plain digital, stacked or analog"),
@@ -68,7 +68,7 @@ enum class TempUnits(val label: String) { US("°F, mph"), METRIC("°C, km/h") }
 @Serializable
 data class WeatherPlace(val name: String, val lat: Double, val lon: Double)
 
-/** Look options every AndroForge widget shares (same set as ThemeForge panels). */
+/** Look options every AndroHome widget shares (same set as WetPaint panels). */
 @Serializable
 data class PanelLook(
     val background: PanelBackground = PanelBackground.SOLID,

@@ -255,7 +255,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     init {
         val s0 = state.value
         if (s0.lastSeenVersion < Updater.currentVersionCode) {
-            // Only people who were already using AndroForge get "What's new".
+            // Only people who were already using AndroHome get "What's new".
             if (s0.initialized && s0.lastSeenVersion != 0 || s0.initialized && s0.lastUpdateCheck > 0) {
                 whatsNew = runCatching {
                     app.resources.openRawResource(R.raw.whats_new).bufferedReader().readText()
@@ -269,7 +269,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             store.update { st -> st.copy(fixesApplied = 1, settings = st.settings.copy(barViz = com.libexil.androforge.data.BarViz.OFF)) }
         }
         if (s0.fixesApplied < 2) {
-            // With AndroForge's own bar, Samsung's clock/battery shouldn't show through it.
+            // With AndroHome's own bar, Samsung's clock/battery shouldn't show through it.
             val hide = s0.settings.barMode == com.libexil.androforge.data.BarMode.ISLAND_BAR && com.libexil.androforge.live.SystemOverride.canWrite(app)
             store.update { st -> st.copy(fixesApplied = 2, settings = if (hide) st.settings.copy(hideSystemIcons = true) else st.settings) }
             if (hide) com.libexil.androforge.live.SystemOverride.apply(app, state.value.settings)
@@ -505,7 +505,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         drag.clear()
     }
 
-    // ---------------------------------------------------------------- AndroForge widgets
+    // ---------------------------------------------------------------- AndroHome widgets
 
     fun addForgeWidget(kind: ForgeKind, page: Int) {
         val s = state.value
@@ -546,7 +546,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         pendingWallpaperMatch = null
         com.libexil.androforge.data.Palettes.clearWallpaperCache()
         if (com.libexil.androforge.data.Palettes.canReadWallpaper(app)) matchWallpaper(save)
-        else toast("Still can't read the wallpaper \u2014 turn on \u201cAllow access to manage all files\u201d for AndroForge")
+        else toast("Still can't read the wallpaper \u2014 turn on \u201cAllow access to manage all files\u201d for AndroHome")
     }
 
     fun matchWallpaper(saveCopy: Boolean = false) {
@@ -563,7 +563,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
                 pendingWallpaperMatch = saveCopy
-                toast("Turn on \u201cAllow access\u201d so AndroForge can read your wallpaper, then come back")
+                toast("Turn on \u201cAllow access\u201d so AndroHome can read your wallpaper, then come back")
                 return
             } catch (_: Exception) {
                 // No such screen on this phone: fall through to what Android shares.
@@ -735,7 +735,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun installUpdate(info: UpdateInfo) {
         if (!Updater.canInstall(app)) {
-            toast("Allow AndroForge to install updates, then tap Update again")
+            toast("Allow AndroHome to install updates, then tap Update again")
             Updater.openInstallPermissionSettings(app)
             return
         }

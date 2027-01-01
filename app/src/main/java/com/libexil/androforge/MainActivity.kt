@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
             vm.addCustomPalette(palette)
             Toast.makeText(this, "Theme \u201c${palette.name}\u201d added", Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(this, "That isn't a ThemeForge theme file", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "That isn't a WetPaint theme file", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -227,7 +227,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
         if (r.resultCode == RESULT_OK) ok?.invoke()
     }
 
-    /** Shake while AndroForge is open (the accessibility service handles it everywhere else). */
+    /** Shake while AndroHome is open (the accessibility service handles it everywhere else). */
     private val shake by lazy {
         com.libexil.androforge.live.ShakeDetector(this, { vm.state.value.settings.shakeSensitivity }) {
             vm.emit(UiEvent.Gesture(com.libexil.androforge.data.GestureSlot.SHAKE))
@@ -253,7 +253,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
         if (uri == null) return@registerForActivityResult
         try {
             contentResolver.openOutputStream(uri)?.use { it.write(Palettes.toThemeFile(p).toByteArray()) }
-            Toast.makeText(this, "Theme saved - open it in ThemeForge with Import", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Theme saved - open it in WetPaint with Import", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             Toast.makeText(this, "Export failed: ${e.message}", Toast.LENGTH_LONG).show()
         }
@@ -278,7 +278,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
             false
         }
         if (ok) vm.repo.invalidateIcons()
-        Toast.makeText(this, if (ok) "Layout restored" else "That file isn't an AndroForge backup", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, if (ok) "Layout restored" else "That file isn't an AndroHome backup", Toast.LENGTH_SHORT).show()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -323,7 +323,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
         val st = vm.state.value.settings
         if ((st.hideSystemPopups || st.hideSystemIcons) && !com.libexil.androforge.live.SystemOverride.canWrite(this) && !warnedOverride) {
             warnedOverride = true
-            Toast.makeText(this, "AndroForge lost permission to hide Android's pop-ups \u2014 run the adb command in Settings again", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "AndroHome lost permission to hide Android's pop-ups \u2014 run the adb command in Settings again", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -340,7 +340,7 @@ class MainActivity : ComponentActivity(), LauncherHost {
         vm.maybeAutoBackup()
     }
 
-    /** Going home (the home gesture or button) always closes AndroForge's pull-down shade. */
+    /** Going home (the home gesture or button) always closes AndroHome's pull-down shade. */
     private fun closeShade() {
         com.libexil.androforge.island.activeIslandGeo?.let { if (it.shadeOpen.value) it.shadeOpen.value = false }
     }
@@ -536,12 +536,12 @@ class MainActivity : ComponentActivity(), LauncherHost {
         } catch (e: Exception) {
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
         }
-        Toast.makeText(this, "Turn on AndroForge", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Turn on AndroHome", Toast.LENGTH_SHORT).show()
     }
 
     override fun openAccessibility() {
         SystemActions.openAccessibilitySettings(this)
-        Toast.makeText(this, "Open \u201cAndroForge system features\u201d and turn it on", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Open \u201cAndroHome system features\u201d and turn it on", Toast.LENGTH_LONG).show()
     }
 
     override fun importPalette() = importPaletteDoc.launch(arrayOf("application/json", "text/plain", "*/*"))

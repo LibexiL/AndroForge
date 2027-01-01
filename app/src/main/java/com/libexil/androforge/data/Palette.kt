@@ -15,7 +15,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 /**
- * A palette in ThemeForge's exact format, so themes move freely between the desktop
+ * A palette in WetPaint's exact format, so themes move freely between the desktop
  * app and the phone: six interface roles, 16 terminal colors and a 1-8 stop gradient.
  */
 @Serializable
@@ -36,7 +36,7 @@ enum class PaletteSource(val label: String) {
     WALLPAPER("From wallpaper"), PRESET("Theme"), CUSTOM("My themes")
 }
 
-/** Which palette color an element uses (same names as ThemeForge's highlight / visualizer color). */
+/** Which palette color an element uses (same names as WetPaint's highlight / visualizer color). */
 @Serializable
 enum class ColorRole(val label: String) {
     GRADIENT("Gradient"), ACCENT("Accent"), ACCENT2("Second accent"), FOREGROUND("Text"),
@@ -44,7 +44,7 @@ enum class ColorRole(val label: String) {
 }
 
 object Palettes {
-    // ── color math (ported from ThemeForge) ─────────────────────────
+    // ── color math (ported from WetPaint) ─────────────────────────
     fun parse(hex: String): Int = try {
         android.graphics.Color.parseColor(if (hex.startsWith("#")) hex else "#$hex")
     } catch (e: Exception) {
@@ -299,7 +299,7 @@ object Palettes {
             ?: s.customPalettes.firstOrNull() ?: default
     }
 
-    // ── ThemeForge theme files ──────────────────────────────────────
+    // ── WetPaint theme files ──────────────────────────────────────
     private val json = Json { ignoreUnknownKeys = true }
     private val roles = listOf("background", "surface", "foreground", "muted", "accent", "accent2")
     private val hexRe = Regex("^#?[0-9a-fA-F]{6}$")
@@ -311,7 +311,7 @@ object Palettes {
         (this[key] as? JsonArray)?.mapNotNull { (it as? JsonPrimitive)?.content?.trim()?.takeIf(hexRe::matches) }
             ?.map { if (it.startsWith("#")) it.lowercase() else "#${it.lowercase()}" }
 
-    /** Parse a palette object as ThemeForge writes it (the theme file's "palette" or a bare palette). */
+    /** Parse a palette object as WetPaint writes it (the theme file's "palette" or a bare palette). */
     fun fromJsonObject(obj: JsonObject, fallbackName: String): ForgePalette? {
         val pal = (obj["palette"] as? JsonObject) ?: obj
         val values = roles.map { pal.str(it) ?: return null }
@@ -331,7 +331,7 @@ object Palettes {
         null
     }
 
-    /** ThemeForge's community index (themes/index.json): {"themes":[{"name":..,"palette":{..}}]} */
+    /** WetPaint's community index (themes/index.json): {"themes":[{"name":..,"palette":{..}}]} */
     fun parseIndex(text: String): List<Pair<ForgePalette, String>> = try {
         json.parseToJsonElement(text).jsonObject["themes"]!!.jsonArray.mapNotNull { el ->
             val o = el.jsonObject

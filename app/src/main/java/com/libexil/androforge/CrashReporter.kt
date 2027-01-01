@@ -10,7 +10,7 @@ import java.io.StringWriter
 import java.net.URLEncoder
 
 /**
- * Saves the stack trace when AndroForge crashes, so the next launch can offer to report it
+ * Saves the stack trace when AndroHome crashes, so the next launch can offer to report it
  * as a GitHub issue (nothing is sent unless you tap Report).
  */
 object CrashReporter {
@@ -23,7 +23,7 @@ object CrashReporter {
                 val sw = StringWriter()
                 error.printStackTrace(PrintWriter(sw))
                 val text = buildString {
-                    appendLine("AndroForge ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                    appendLine("AndroHome ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
                     appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                     appendLine("Thread: ${thread.name}")
                     appendLine("Time: ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date())}")

@@ -21,7 +21,7 @@ object UpdateNotifier {
 
     fun createChannel(context: Context) {
         val channel = NotificationChannel(CHANNEL, "App updates", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Tells you when a new AndroForge build is available"
+            description = "Tells you when a new AndroHome build is available"
         }
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
@@ -38,7 +38,7 @@ object UpdateNotifier {
         )
         val notification = NotificationCompat.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("AndroForge ${info.versionName} is ready")
+            .setContentTitle("AndroHome ${info.versionName} is ready")
             .setContentText("Tap to update your launcher")
             .setStyle(NotificationCompat.BigTextStyle().bigText(info.changelog.ifBlank { "Tap to update your launcher" }))
             .setContentIntent(pending)

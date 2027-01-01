@@ -1,3 +1,7 @@
+New name
+• AndroForge is now called AndroHome, with a new icon. Your layout, themes and settings are all still here.
+• ThemeForge, the desktop app, is now called WetPaint. Theme files still work in both.
+
 Themes
 • Follow wallpaper: set a new wallpaper and the whole theme re-colors itself.
 • Tinted and monochrome icons that match your palette (Settings → Icons).
@@ -25,4 +29,4 @@ Island
 Reliability
 • Back up to a private GitHub Gist and restore anywhere.
 • This "What's new" screen after each update.
-• If AndroForge ever crashes, you'll be offered a one-tap GitHub issue report.
+• If AndroHome ever crashes, you'll be offered a one-tap GitHub issue report.

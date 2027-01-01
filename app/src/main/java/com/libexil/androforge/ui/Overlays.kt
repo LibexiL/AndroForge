@@ -619,7 +619,7 @@ fun WidgetPicker(vm: LauncherViewModel, host: LauncherHost) {
                     if (query.isBlank() || "androforge".contains(query.trim(), ignoreCase = true)) {
                         item(key = "forge-h") {
                             Text(
-                                "AndroForge",
+                                "AndroHome",
                                 fontSize = 16.sp,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(top = 18.dp, bottom = 6.dp),
@@ -743,7 +743,7 @@ fun UpdateDialog(vm: LauncherViewModel) {
     AlertDialog(
         onDismissRequest = { if (!busy) vm.showUpdateDialog = false },
         icon = { Icon(Icons.Default.Refresh, contentDescription = null) },
-        title = { Text("AndroForge ${info.versionName}") },
+        title = { Text("AndroHome ${info.versionName}") },
         text = {
             Column {
                 Text(

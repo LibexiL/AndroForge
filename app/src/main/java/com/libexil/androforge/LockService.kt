@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Optional accessibility service ("AndroForge system features"): hosts the dynamic island /
+ * Optional accessibility service ("AndroHome system features"): hosts the dynamic island /
  * custom status bar overlay, and locks the screen or pulls down shades from gestures.
  */
 class LockService : AccessibilityService() {
@@ -113,7 +113,7 @@ class LockService : AccessibilityService() {
         val pkg = e.packageName?.toString()
         val keyboard = pkg != null && isKeyboard(pkg)
         // Another app or the recents screen came to the front (e.g. the home/recents gesture):
-        // AndroForge's shade shouldn't stay floating over it.
+        // AndroHome's shade shouldn't stay floating over it.
         val ov = island
         if (ov != null && pkg != null && !keyboard && ov.shouldCloseShadeFor(pkg)) {
             com.libexil.androforge.island.activeIslandGeo?.shadeOpen?.value = false

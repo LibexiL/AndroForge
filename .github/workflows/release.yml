@@ -105,6 +105,6 @@ jobs:
           PY
 
           gh release create "v$VERSION_NAME" "$APK" update.json \
-            --title "AndroForge $VERSION_NAME" \
+            --title "AndroHome $VERSION_NAME" \
             --notes-file changelog.md \
             --latest

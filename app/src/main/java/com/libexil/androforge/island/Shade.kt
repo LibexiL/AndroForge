@@ -122,7 +122,7 @@ interface ShadeActions {
 
 object PreviewShadeActions : ShadeActions
 
-/** AndroForge's pull-down shade window: slides down from the top, swipe up or tap outside to close. */
+/** AndroHome's pull-down shade window: slides down from the top, swipe up or tap outside to close. */
 @Composable
 fun ShadeContent(service: AccessibilityService, geo: IslandGeometry, onRemove: () -> Unit) {
     val state by LauncherApp.instance.store.state.collectAsState()
@@ -589,7 +589,7 @@ private fun bluetoothAvailable(context: Context): Boolean =
         context.checkSelfPermission(android.Manifest.permission.BLUETOOTH_CONNECT) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
 private fun bluetoothInfo(context: Context): ConnInfo {
-    if (!bluetoothAvailable(context)) return ConnInfo(false, "Bluetooth", "Allow Nearby devices in AndroForge")
+    if (!bluetoothAvailable(context)) return ConnInfo(false, "Bluetooth", "Allow Nearby devices in AndroHome")
     val on = bluetoothOn(context)
     if (!on) return ConnInfo(false, "Bluetooth", "Off")
     val audio = context.getSystemService(android.media.AudioManager::class.java)

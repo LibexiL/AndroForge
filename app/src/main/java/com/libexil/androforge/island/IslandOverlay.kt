@@ -83,15 +83,15 @@ class IslandGeometry {
     val visible = mutableStateOf(true)
     /** True while typing an inline reply: the island window must take keyboard focus. */
     val wantsFocus = mutableStateOf(false)
-    /** AndroForge's pull-down shade. */
+    /** AndroHome's pull-down shade. */
     val shadeOpen = mutableStateOf(false)
     /** The shade needs the keyboard (typing a Wi-Fi password). */
     val shadeFocus = mutableStateOf(false)
-    /** Opens AndroForge's shade or Android's, depending on settings and the lock screen. */
+    /** Opens AndroHome's shade or Android's, depending on settings and the lock screen. */
     var openShade: () -> Unit = {}
 }
 
-/** The running island's geometry, so the launcher's gestures can open AndroForge's shade. */
+/** The running island's geometry, so the launcher's gestures can open AndroHome's shade. */
 @Volatile
 var activeIslandGeo: IslandGeometry? = null
     internal set
@@ -165,7 +165,7 @@ class IslandOverlay(private val service: AccessibilityService) {
             override fun onReceive(c: Context, i: Intent) {
                 when (i.action) {
                     Intent.ACTION_SCREEN_OFF -> {
-                        // Locking the phone always closes AndroForge's shade (and any keyboard it had).
+                        // Locking the phone always closes AndroHome's shade (and any keyboard it had).
                         removeShade()
                         geo.collapseTick.intValue++
                         owner.pause()
@@ -238,7 +238,7 @@ class IslandOverlay(private val service: AccessibilityService) {
 
     // ── fullscreen detection: a 1px invisible window that, unlike our other windows, stays
     // out from under Android's status bar. When an app hides the status bar (TikTok, videos,
-    // games) Android tells this window the bar is gone, and AndroForge's bar steps aside.
+    // games) Android tells this window the bar is gone, and AndroHome's bar steps aside.
     private var tracker: View? = null
     private var fullscreen = false
     private var foregroundPkg: String? = null
@@ -374,7 +374,7 @@ class IslandOverlay(private val service: AccessibilityService) {
     }
 
     // ── top-edge catcher: an invisible strip over the status bar so pulling down opens
-    // AndroForge's shade and Android's never sees the swipe.
+    // AndroHome's shade and Android's never sees the swipe.
     private var catcher: View? = null
 
     private fun catchesTopEdge() = settings.shadeMode == com.libexil.androforge.data.ShadeMode.FORGE && settings.replaceSystemShade

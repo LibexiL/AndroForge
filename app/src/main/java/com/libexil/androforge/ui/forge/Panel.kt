@@ -59,8 +59,8 @@ fun PanelFont.family(): FontFamily = when (this) {
 fun ts(base: Float): TextUnit = (base * LocalTextScale.current).sp
 
 /**
- * The frame every AndroForge widget sits in - background, border, breathing glow and
- * bass pulse, title - drawn like a ThemeForge panel.
+ * The frame every AndroHome widget sits in - background, border, breathing glow and
+ * bass pulse, title - drawn like a WetPaint panel.
  */
 @Composable
 fun ForgePanel(

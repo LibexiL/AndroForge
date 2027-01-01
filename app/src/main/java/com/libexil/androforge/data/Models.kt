@@ -143,7 +143,7 @@ enum class BarStyle(val label: String) {
 enum class ClockPosition(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
 
 @Serializable
-enum class ShadeMode(val label: String) { ANDROID("Android's"), FORGE("AndroForge") }
+enum class ShadeMode(val label: String) { ANDROID("Android's"), FORGE("AndroHome") }
 
 @Serializable
 enum class ShadeStyle(val label: String) { GLASS("Glass"), SOLID("Solid"), GRADIENT("Gradient"), CLEAR("Clear") }
@@ -152,7 +152,7 @@ enum class ShadeStyle(val label: String) { GLASS("Glass"), SOLID("Solid"), GRADI
 @Serializable
 enum class BarViz(val label: String) { OFF("Off"), CLOCK("Beside the clock"), UNDERLINE("Along the bottom"), BACKGROUND("Behind the bar") }
 
-/** How an app opens when you tap it in AndroForge. */
+/** How an app opens when you tap it in AndroHome. */
 @Serializable
 enum class OpenAnim(val label: String) {
     ZOOM("Zoom from icon"), REVEAL("Liquid reveal"), DEPTH("Depth"), RISE("Rise"), POP("Pop"), FADE("Fade"), NONE("Instant")
@@ -165,7 +165,7 @@ enum class HomeEnter(val label: String) {
     BLOOM("Bloom"), RISE("Rise up"), CASCADE("Cascade"), ZOOM("Focus in"), OFF("Off")
 }
 
-/** How AndroForge's pull-down shade opens. */
+/** How AndroHome's pull-down shade opens. */
 @Serializable
 enum class ShadeAnim(val label: String) { MORPH("Grow from the island"), LIQUID("Liquid pour"), UNFOLD("Unfold"), DROP("Spring drop"), FADE("Fade & scale") }
 
@@ -270,7 +270,7 @@ data class LauncherSettings(
     val drawerBackground: DrawerBackground = DrawerBackground.DARK,
     // Theme
     val themeMode: ThemeMode = ThemeMode.PALETTE,
-    // Palette (ThemeForge format)
+    // Palette (WetPaint format)
     val paletteSource: PaletteSource = PaletteSource.WALLPAPER,
     val palettePreset: String = "Catppuccin Mocha",
     val customPalettes: List<ForgePalette> = emptyList(),
@@ -339,7 +339,7 @@ data class LauncherSettings(
     val shadeMedia: Boolean = true,
     val shadeBrightness: Boolean = true,
     val shadeHighlight: ColorRole = ColorRole.ACCENT,
-    /** With AndroForge's shade: close Android's pull-down when it opens and show ours instead. */
+    /** With AndroHome's shade: close Android's pull-down when it opens and show ours instead. */
     val replaceSystemShade: Boolean = true,
     val shadeLayout: ShadeLayout = ShadeLayout.ROW,
     val shadeVolume: Boolean = true,

@@ -41,7 +41,7 @@ object GestureRunner {
         Handler(Looper.getMainLooper()).post { Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() }
 
     private fun needsService(context: Context): Boolean {
-        toast(context, "Turn on “AndroForge system features” in Accessibility for this gesture")
+        toast(context, "Turn on “AndroHome system features” in Accessibility for this gesture")
         SystemActions.openAccessibilitySettings(context)
         return true
     }

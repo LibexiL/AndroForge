@@ -30,11 +30,11 @@
         android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <!-- Brightness and auto-rotate tiles in the AndroForge shade (granted in Settings). -->
+    <!-- Brightness and auto-rotate tiles in the AndroHome shade (granted in Settings). -->
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
-    <!-- Optional, granted with adb: lets AndroForge turn off Android's own pop-ups / status bar icons. -->
+    <!-- Optional, granted with adb: lets AndroHome turn off Android's own pop-ups / status bar icons. -->
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions" />

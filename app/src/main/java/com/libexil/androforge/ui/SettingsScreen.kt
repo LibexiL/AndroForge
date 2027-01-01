@@ -169,7 +169,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                     IconButton(onClick = { vm.settingsPage = null }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(page?.title ?: "AndroForge", fontSize = if (page == null) 26.sp else 22.sp, color = MaterialTheme.colorScheme.primary)
+                    Text(page?.title ?: "AndroHome", fontSize = if (page == null) 26.sp else 22.sp, color = MaterialTheme.colorScheme.primary)
                     Text(page?.blurb ?: "v${Updater.currentVersionName}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f), maxLines = 1)
                 }
                 if (page != null && page.hasPreview) {
@@ -213,7 +213,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 if (!host.isDefaultLauncher()) {
                     item {
                         Banner(
-                            "AndroForge isn't your home app yet",
+                            "AndroHome isn't your home app yet",
                             "Set it as default so the home button opens it.",
                             "Set default",
                         ) { host.requestDefaultLauncher() }
@@ -366,7 +366,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 }
                 if (s.notificationDots != com.libexil.androforge.data.DotStyle.OFF && !mediaAccess) {
                     item {
-                        Banner("Dots need notification access", "AndroForge reads which apps have notifications to put dots on their icons.", "Allow") { host.openNotificationAccess() }
+                        Banner("Dots need notification access", "AndroHome reads which apps have notifications to put dots on their icons.", "Allow") { host.openNotificationAccess() }
                     }
                 }
 
@@ -450,7 +450,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 item {
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
                         Text(pal.source.name, fontSize = 16.sp)
-                        Text("Used by AndroForge widgets, the dock and the island", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f))
+                        Text("Used by AndroHome widgets, the dock and the island", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f))
                         Spacer(Modifier.height(8.dp))
                         PaletteStrip(pal, Modifier.fillMaxWidth())
                     }
@@ -492,7 +492,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 }
                 if (s.paletteSource == PaletteSource.CUSTOM) {
                     if (s.customPalettes.isEmpty()) {
-                        item { Hint("No saved themes yet. Import one from ThemeForge or browse the community themes.") }
+                        item { Hint("No saved themes yet. Import one from WetPaint or browse the community themes.") }
                     }
                     s.customPalettes.forEach { p ->
                         item(key = "custom:" + p.name) {
@@ -512,12 +512,12 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        OutlinedButton(onClick = { vm.paletteBrowserOpen = true }) { Text("Browse ThemeForge themes") }
+                        OutlinedButton(onClick = { vm.paletteBrowserOpen = true }) { Text("Browse WetPaint themes") }
                         OutlinedButton(onClick = { host.importPalette() }) { Text("Import .json") }
                         OutlinedButton(onClick = { host.exportPalette(pal.source) }) { Text("Export") }
                     }
                 }
-                item { Hint("Theme files are the same format ThemeForge uses, so you can move a theme between your PC and phone.") }
+                item { Hint("Theme files are the same format WetPaint uses, so you can move a theme between your PC and phone.") }
 
                 item(key = "section:Night theme") { Section("Night theme") }
                 item { SwitchRow("Night theme", s.nightTheme, "A softer, darker palette at night") { v -> set { it.copy(nightTheme = v) } } }
@@ -571,7 +571,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 if (s.barMode != BarMode.OFF && !LockService.isRunning) {
                     item {
                         Banner(
-                            "Turn on AndroForge system features",
+                            "Turn on AndroHome system features",
                             "Android only lets an accessibility service draw over the status bar. It doesn't read your screen.",
                             "Open accessibility",
                         ) { host.openAccessibility() }
@@ -597,7 +597,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 }
                 item { Choice("Mode", BarMode.entries, s.barMode, { it.label }) { v -> set { it.copy(barMode = v) } } }
                 if (s.barMode == BarMode.ISLAND) {
-                    item { Hint("Island only sits on top of Android's own status bar. Pick \u201cIsland + custom bar\u201d to cover it with AndroForge's bar.") }
+                    item { Hint("Island only sits on top of Android's own status bar. Pick \u201cIsland + custom bar\u201d to cover it with AndroHome's bar.") }
                 }
                 if (s.barMode != BarMode.OFF) {
                     item { Choice("When idle", IslandIdle.entries, s.islandIdle, { it.label }) { v -> set { it.copy(islandIdle = v) } } }
@@ -712,8 +712,8 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                         item {
                             val leaking = remember(permissionTick) { com.libexil.androforge.live.SystemOverride.popupsLeaking(context, s) }
                             Hint(
-                                if (leaking) "Android's pop-ups are switched on right now \u2014 AndroForge is turning them back off."
-                                else "Android's pop-ups are blocked. AndroForge re-blocks them if your phone switches them back on. Calls and alarms can still show full screen.",
+                                if (leaking) "Android's pop-ups are switched on right now \u2014 AndroHome is turning them back off."
+                                else "Android's pop-ups are blocked. AndroHome re-blocks them if your phone switches them back on. Calls and alarms can still show full screen.",
                             )
                         }
                     }
@@ -786,7 +786,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 }
                 if (page == SettingsPage.SHADE) {
                 if (s.barMode == BarMode.OFF) {
-                    item { Hint("AndroForge's shade runs with the dynamic island. Turn the island on first.") }
+                    item { Hint("AndroHome's shade runs with the dynamic island. Turn the island on first.") }
                     item { ClickRow("Turn on the island", "Island & status bar \u2192 Mode") { set { it.copy(barMode = BarMode.ISLAND) } } }
                 }
                 if (s.barMode != BarMode.OFF) {
@@ -799,9 +799,9 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                     item {
                         Hint(
                             if (s.shadeMode == com.libexil.androforge.data.ShadeMode.FORGE) {
-                                "Pull down on your bar or the island to open AndroForge's shade. Its \u201cAndroid panel\u201d tile opens Android's own quick settings. On the lock screen Android's shade is used."
+                                "Pull down on your bar or the island to open AndroHome's shade. Its \u201cAndroid panel\u201d tile opens Android's own quick settings. On the lock screen Android's shade is used."
                             } else {
-                                "Android's own pull-down can't be restyled without root. Pick AndroForge to use a shade you can theme."
+                                "Android's own pull-down can't be restyled without root. Pick AndroHome to use a shade you can theme."
                             },
                         )
                     }
@@ -813,7 +813,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                             SwitchRow(
                                 "Block Android's pull-down",
                                 s.replaceSystemShade,
-                                "Catches swipes along the top so only AndroForge's shade opens. If Android's still slips through, it's closed and swapped for this one (Android 12+).",
+                                "Catches swipes along the top so only AndroHome's shade opens. If Android's still slips through, it's closed and swapped for this one (Android 12+).",
                             ) { v -> set { it.copy(replaceSystemShade = v) } }
                         }
                         item { Choice("Style", com.libexil.androforge.data.ShadeStyle.entries, s.shadeStyle, { it.label }) { v -> set { it.copy(shadeStyle = v) } } }
@@ -870,9 +870,9 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                                 Text(
                                     when {
                                         granted -> "Shizuku is connected: the shade switches Wi-Fi and Bluetooth and joins networks instantly."
-                                        running -> "Shizuku is running. Allow AndroForge to use it for instant switching."
+                                        running -> "Shizuku is running. Allow AndroHome to use it for instant switching."
                                         installed -> "Shizuku is installed but not started. Open it and tap Start."
-                                        else -> "Tap Wi-Fi or Bluetooth in the shade for lists of networks and devices. Android only lets apps switch them on/off and join networks through its own screens \u2014 the free Shizuku app (it uses the same wireless debugging you set up for Termux) lets AndroForge do it directly."
+                                        else -> "Tap Wi-Fi or Bluetooth in the shade for lists of networks and devices. Android only lets apps switch them on/off and join networks through its own screens \u2014 the free Shizuku app (it uses the same wireless debugging you set up for Termux) lets AndroHome do it directly."
                                     },
                                     fontSize = 12.sp, color = Color.White.copy(alpha = 0.65f),
                                 )
@@ -956,7 +956,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                     item {
                         Banner(
                             "Some gestures need system features",
-                            "Lock, screenshot, recents, power menu, and shaking from any app need \u201cAndroForge system features\u201d in Accessibility.",
+                            "Lock, screenshot, recents, power menu, and shaking from any app need \u201cAndroHome system features\u201d in Accessibility.",
                             "Open settings",
                         ) { SystemActions.openAccessibilitySettings(context) }
                     }
@@ -1017,7 +1017,7 @@ fun SettingsScreen(vm: LauncherViewModel, host: LauncherHost, state: LauncherSta
                 }
                 item {
                     Hint(
-                        "AndroForge • ${apps.size} apps • ${state.items.size} home items\n" +
+                        "AndroHome • ${apps.size} apps • ${state.items.size} home items\n" +
                             "Long-press the home screen for widgets, pages and wallpaper. Drop an app onto another to make a folder.",
                     )
                 }
@@ -1087,7 +1087,7 @@ private fun ExcludeAppsDialog(apps: List<AppInfo>, excluded: Set<String>, title:
     }
 }
 
-/** ThemeForge's community themes, fetched straight from its GitHub repo. */
+/** WetPaint's community themes, fetched straight from its GitHub repo. */
 @Composable
 fun PaletteBrowser(vm: LauncherViewModel) {
     val themes by androidx.compose.runtime.produceState<List<Pair<ForgePalette, String>>?>(null) {
@@ -1109,9 +1109,9 @@ fun PaletteBrowser(vm: LauncherViewModel) {
     androidx.compose.ui.window.Dialog(onDismissRequest = { vm.paletteBrowserOpen = false }) {
         androidx.compose.material3.Card(shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)) {
             Column(Modifier.padding(vertical = 16.dp)) {
-                Text("ThemeForge themes", fontSize = 20.sp, modifier = Modifier.padding(horizontal = 20.dp))
+                Text("WetPaint themes", fontSize = 20.sp, modifier = Modifier.padding(horizontal = 20.dp))
                 Text(
-                    "Community themes from the ThemeForge repo. Tap one to add it.",
+                    "Community themes from the WetPaint repo. Tap one to add it.",
                     fontSize = 12.sp,
                     color = Color.White.copy(alpha = 0.6f),
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp),

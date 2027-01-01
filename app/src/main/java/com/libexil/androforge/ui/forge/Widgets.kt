@@ -299,7 +299,7 @@ private fun MusicWidget(item: ForgeWidgetItem, pal: Pal, actions: ForgeActions) 
     val context = LocalContext.current
     val hl = pal.role(item.look.highlight)
     if (!hasAccess) {
-        Hint("Tap to allow notification access so AndroForge can show what's playing", pal) { actions.openNotificationAccess() }
+        Hint("Tap to allow notification access so AndroHome can show what's playing", pal) { actions.openNotificationAccess() }
         return
     }
     val m = media

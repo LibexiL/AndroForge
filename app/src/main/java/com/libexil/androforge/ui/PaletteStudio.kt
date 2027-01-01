@@ -113,7 +113,7 @@ fun PaletteStudio(vm: LauncherViewModel, req: StudioRequest) {
     var slotKey by remember { mutableStateOf("accent") }
     val slots = slotsFor(draft)
     val slot = slots.firstOrNull { it.key == slotKey } ?: slots.first()
-    // Everything in AndroForge (home, dock, island, bar) draws with the draft while the studio is open.
+    // Everything in AndroHome (home, dock, island, bar) draws with the draft while the studio is open.
     LaunchedEffect(draft) { Palettes.previewOverride.value = draft }
     DisposableEffect(Unit) { onDispose { Palettes.previewOverride.value = null } }
 

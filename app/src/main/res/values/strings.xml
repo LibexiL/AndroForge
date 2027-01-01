@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AndroForge</string>
-    <string name="lock_service_label">AndroForge system features</string>
-    <string name="lock_service_description">Lets AndroForge draw its dynamic island and custom status bar over the top of the screen, and lock the screen from a home-screen gesture. It does not read anything on your screen.</string>
+    <string name="app_name">AndroHome</string>
+    <string name="lock_service_label">AndroHome system features</string>
+    <string name="lock_service_description">Lets AndroHome draw its dynamic island and custom status bar over the top of the screen, and lock the screen from a home-screen gesture. It does not read anything on your screen.</string>
 </resources>

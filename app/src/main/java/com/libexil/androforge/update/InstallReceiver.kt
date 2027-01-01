@@ -23,7 +23,7 @@ class InstallReceiver : BroadcastReceiver() {
                     try {
                         context.startActivity(it)
                     } catch (e: Exception) {
-                        Toast.makeText(context, "Open AndroForge to finish updating", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, "Open AndroHome to finish updating", Toast.LENGTH_LONG).show()
                     }
                 }
             }

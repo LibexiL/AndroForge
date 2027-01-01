@@ -58,7 +58,7 @@ import kotlin.math.roundToInt
 import androidx.compose.runtime.collectAsState
 
 /**
- * Bottom panel for customizing an AndroForge widget. Changes apply to the widget on the
+ * Bottom panel for customizing an AndroHome widget. Changes apply to the widget on the
  * home screen immediately, so you can watch it update above the panel.
  */
 @Composable
@@ -218,7 +218,7 @@ private fun StyleTab(
                     )
                 }
             }
-            Text("Timers run in your clock app, so they ring even when AndroForge is closed \u2014 and the island counts them down.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f))
+            Text("Timers run in your clock app, so they ring even when AndroHome is closed \u2014 and the island counts them down.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f))
         }
         ForgeKind.QUOTE -> Text("A new quote every day. Tap the widget for another one.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp))
         ForgeKind.MOON -> Text("Calculated on your phone \u2014 no internet needed.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.55f), modifier = Modifier.padding(top = 8.dp))

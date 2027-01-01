@@ -43,7 +43,7 @@ object SystemActions {
         if (!LockService.lockScreen()) {
             Toast.makeText(
                 context,
-                "Turn on \"AndroForge system features\" in Accessibility to use this gesture",
+                "Turn on \"AndroHome system features\" in Accessibility to use this gesture",
                 Toast.LENGTH_LONG,
             ).show()
             openAccessibilitySettings(context)

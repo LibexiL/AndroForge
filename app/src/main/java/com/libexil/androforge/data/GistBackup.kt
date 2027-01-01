@@ -56,7 +56,7 @@ object GistBackup {
         val token = token(c) ?: return@withContext Result.Failed("Add a GitHub token first")
         val existing = gistId(c)
         val body = buildJsonObject {
-            put("description", "AndroForge launcher backup")
+            put("description", "AndroHome launcher backup")
             if (existing == null) put("public", false)
             putJsonObject("files") { putJsonObject(FILE) { put("content", json) } }
         }.toString()
@@ -88,7 +88,7 @@ object GistBackup {
             if (code != 200) return@withContext null to explain(code)
             val reply = Json.parseToJsonElement(conn.inputStream.bufferedReader().readText()).jsonObject
             val file = (reply["files"] as? JsonObject)?.get(FILE) as? JsonObject
-                ?: return@withContext null to "That gist has no AndroForge backup in it"
+                ?: return@withContext null to "That gist has no AndroHome backup in it"
             val truncated = (file["truncated"] as? JsonPrimitive)?.content == "true"
             val content = if (truncated) {
                 val raw = file["raw_url"]?.jsonPrimitive?.content ?: return@withContext null to "Backup too large to read"

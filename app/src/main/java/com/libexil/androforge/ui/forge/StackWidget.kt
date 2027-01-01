@@ -27,7 +27,7 @@ import kotlinx.coroutines.delay
 /** The widgets a stack can hold (anything but another stack). */
 val stackableKinds: List<ForgeKind> get() = ForgeKind.entries.filter { it != ForgeKind.STACK }
 
-/** Several AndroForge widgets in one spot; swipe up or down to flip, like iOS's Smart Stack. */
+/** Several AndroHome widgets in one spot; swipe up or down to flip, like iOS's Smart Stack. */
 @Composable
 fun StackWidget(item: ForgeWidgetItem, pal: Pal, actions: ForgeActions) {
     val kinds = item.options.stackKinds.filter { it != ForgeKind.STACK }.distinct().ifEmpty { listOf(ForgeKind.CLOCK) }

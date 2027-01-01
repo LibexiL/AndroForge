@@ -68,7 +68,7 @@ private fun WhatsNewDialog(text: String, onClose: () -> Unit) {
         Card(shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
             Column(Modifier.padding(20.dp)) {
                 Text("What's new", fontSize = 22.sp, color = MaterialTheme.colorScheme.primary)
-                Text("AndroForge ${Updater.currentVersionName}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
+                Text("AndroHome ${Updater.currentVersionName}", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
                 Spacer(Modifier.height(12.dp))
                 Column(
                     Modifier
@@ -98,7 +98,7 @@ private fun CrashDialog(vm: LauncherViewModel, log: String) {
             CrashReporter.clear(context)
             vm.crashLog = null
         },
-        title = { Text("AndroForge crashed last time") },
+        title = { Text("AndroHome crashed last time") },
         text = {
             Column {
                 Text(

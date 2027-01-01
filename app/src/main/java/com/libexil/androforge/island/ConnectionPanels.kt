@@ -68,7 +68,7 @@ import com.libexil.androforge.ui.Pal
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** Opens AndroForge so it can ask for a permission (the shade window can't show the prompt). */
+/** Opens AndroHome so it can ask for a permission (the shade window can't show the prompt). */
 fun askFromLauncher(context: Context, vararg perms: String) {
     context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
         it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -132,7 +132,7 @@ private fun ShizukuNote(pal: Pal, what: String) {
         !running -> Note("Shizuku is installed but not started. Open it and tap Start (wireless debugging).", pal, "Open Shizuku") {
             context.packageManager.getLaunchIntentForPackage(ShellAccess.SHIZUKU_PKG)?.let { runCatching { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
         }
-        else -> Note("Let AndroForge use Shizuku to $what instantly.", pal, "Allow") {
+        else -> Note("Let AndroHome use Shizuku to $what instantly.", pal, "Allow") {
             ShellAccess.request()
             tick++
         }
@@ -185,7 +185,7 @@ fun WifiPanel(pal: Pal, hl: Color, hlBrush: Brush, actions: ShadeActions, onBack
         ShizukuNote(pal, "switch Wi-Fi and join networks")
         when {
             !on -> Note("Wi-Fi is off.", pal)
-            !WifiControl.canScan() -> Note("To list nearby networks Android needs precise location for AndroForge.", pal, "Allow") {
+            !WifiControl.canScan() -> Note("To list nearby networks Android needs precise location for AndroHome.", pal, "Allow") {
                 askFromLauncher(context, Manifest.permission.ACCESS_FINE_LOCATION)
                 actions.close()
             }
@@ -385,7 +385,7 @@ fun BluetoothPanel(pal: Pal, hl: Color, hlBrush: Brush, actions: ShadeActions, o
         message?.let { Text(it, color = hl, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp)) }
         ShizukuNote(pal, "switch Bluetooth on and off")
         if (!BluetoothControl.allowed()) {
-            Note("AndroForge needs “Nearby devices” to show your Bluetooth devices.", pal, "Allow") {
+            Note("AndroHome needs “Nearby devices” to show your Bluetooth devices.", pal, "Allow") {
                 askFromLauncher(
                     context,
                     *if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN) else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),
